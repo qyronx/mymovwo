@@ -113,8 +113,8 @@ const P = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2Fn;
 const G = { x: 0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798n, y: 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8n };
 
 const TEXT = {
-  en: { archive:"Personal archive", library:"Library", transfer:"Transfer desk", player:"Encrypted player", setupEye:"Private media control room", setupTitle:"Your film cabinet. Under your control.", setupText:"A browser-only workbench that encrypts your own videos before they leave this device.", keyTitle:"Unlock the cabinet", keyText:"Create a Nostr key securely on this device, or import a key you already own.", create:"Create local key", import:"Import existing key", createAction:"Generate a new private key", importAction:"Unlock with this key", keyPlaceholder:"Paste nsec… or 64-character hex private key", keyNote:"A new key is generated locally and never leaves this browser. Back it up: it cannot be recovered.", armed:"Cabinet armed", refresh:"Sync library", erase:"Erase key", copyKey:"Copy private key", copied:"Copied", noKey:"No private key to copy", dashboardEye:"Encrypted Blossom vault", dashboardTitle:"Film cabinet", dashboardDetail:"Each remote object is encrypted before upload. Decryption goes to temporary private storage for playback or one-file saving.", remote:"Encrypted reels", items:"items", emptyTitle:"No reels on the shelf", emptyText:"Stage a video and its encrypted remote copy will appear here.", stage:"Stage files", stageHint:"Drop videos here or choose from disk", stageNote:"Large files are encrypted and prepared as a stream", preparing:"Encrypting into private temporary storage", upload:"Uploading encrypted container", complete:"Transfer complete", playerTitle:"Playback bay", playerEmpty:"Select an encrypted reel. It will be decrypted into private temporary storage before playback.", load:"Prepare playback", download:"Save one file", delete:"Delete", loaded:"Decrypted from remote storage", saving:"Decrypting to a single saved file", saved:"Saved as one complete file", unsupported:"This browser needs secure storage and a save-file dialog. Use a current Chromium desktop browser.", keyBad:"That does not look like a valid nsec or 64-character private key.", deleteTitle:"Remove this encrypted reel?", deleteText:"The request is signed with your Nostr key. If you are its final owner, it cannot be restored.", cancel:"Cancel", confirm:"Remove reel", connection:"Connection note", invalidContainer:"This remote object is not a MyMovieWorld encrypted video.", sourceTooLarge:"Select a video smaller than 1.45 GB so its encrypted container remains below the server limit.", videoFail:"This browser cannot decode this video (codec or container). Use “Save one file” and open it in a desktop player.", videoOk:"Decrypted from remote storage", delFailed:"The server did not delete this reel:", delLocalAsk:"Remove it from this library anyway? (The encrypted data may remain on the server.)", search:"Search titles…", shown:"shown", noMatch:"No encrypted reel matches this title.", selAll:"Select all", clear:"Clear", delSel:"Delete selected", confirmMany:"Delete {n} selected encrypted reels?", syncing:"Syncing…", syncDone:"Library synced", syncOffline:"Could not reach any relay. Local records are kept and will be retried.", syncPending:"{n} change(s) not yet confirmed by enough relays. Kept on this device; press Sync library to retry." },
-  ko: { archive:"개인 아카이브", library:"라이브러리", transfer:"전송 데스크", player:"암호화 재생", setupEye:"개인 미디어 제어실", setupTitle:"나의 필름 캐비닛. 내가 제어합니다.", setupText:"내 동영상이 기기를 떠나기 전에 브라우저에서 암호화되는 작업 공간입니다.", keyTitle:"캐비닛 잠금 해제", keyText:"이 기기에서 Nostr 키를 안전하게 생성하거나, 보유한 키를 불러오세요.", create:"로컬 키 생성", import:"기존 키 불러오기", createAction:"새 개인키 생성", importAction:"이 키로 잠금 해제", keyPlaceholder:"nsec… 또는 64자리 hex 개인키 붙여넣기", keyNote:"새 키는 기기에서 생성되며 이 브라우저를 떠나지 않습니다. 복구할 수 없으니 반드시 백업하세요.", armed:"캐비닛 준비 완료", refresh:"라이브러리 동기화", erase:"키 지우기", copyKey:"개인키 복사", copied:"복사됨", noKey:"복사할 개인키가 없습니다", dashboardEye:"암호화된 Blossom 보관함", dashboardTitle:"필름 캐비닛", dashboardDetail:"원격 객체는 전송 전 암호화됩니다. 재생과 단일 파일 저장을 위해서만 임시 비공개 저장소에서 복호화합니다.", remote:"암호화된 릴", items:"개", emptyTitle:"선반에 릴이 없습니다", emptyText:"동영상을 올리면 암호화된 원격 복사본이 여기에 표시됩니다.", stage:"파일 올리기", stageHint:"동영상을 놓거나 디스크에서 선택하세요", stageNote:"대용량 파일은 스트림 단위로 암호화·준비됩니다", preparing:"비공개 임시 저장소에 암호화 중", upload:"암호화 컨테이너 업로드 중", complete:"전송 완료", playerTitle:"재생 베이", playerEmpty:"암호화된 릴을 선택하세요. 재생 전에 비공개 임시 저장소에서 복호화합니다.", load:"재생 준비", download:"하나의 파일로 저장", delete:"삭제", loaded:"원격 저장소에서 복호화됨", saving:"단일 저장 파일로 복호화 중", saved:"하나의 완전한 파일로 저장됨", unsupported:"이 기능에는 보안 저장소와 저장 파일 창이 필요합니다. 최신 Chromium 데스크톱 브라우저를 사용하세요.", keyBad:"유효한 nsec 또는 64자리 개인키 형식이 아닙니다.", deleteTitle:"암호화된 릴을 삭제할까요?", deleteText:"요청은 Nostr 키로 서명됩니다. 내가 마지막 소유자라면 되돌릴 수 없습니다.", cancel:"취소", confirm:"릴 삭제", connection:"연결 안내", invalidContainer:"이 원격 객체는 MyMovieWorld 암호화 동영상이 아닙니다.", sourceTooLarge:"암호화 컨테이너가 서버 한도 안에 들도록 1.45 GB 미만 동영상을 선택하세요.", videoFail:"이 브라우저는 이 영상의 코덱/컨테이너를 재생할 수 없습니다. “하나의 파일로 저장” 후 데스크톱 플레이어로 여세요.", videoOk:"원격 저장소에서 복호화됨", delFailed:"서버에서 이 릴을 삭제하지 못했습니다:", delLocalAsk:"그래도 이 라이브러리 목록에서는 제거할까요? (암호화된 데이터가 서버에 남을 수 있습니다.)", search:"제목 검색…", shown:"표시", noMatch:"일치하는 암호화된 릴이 없습니다.", selAll:"전체 선택", clear:"선택 해제", delSel:"선택 삭제", confirmMany:"선택한 {n}개의 암호화된 릴을 삭제할까요?", syncing:"동기화 중…", syncDone:"동기화 완료", syncOffline:"릴레이에 연결할 수 없습니다. 이 기기의 기록은 보관되며 다시 시도합니다.", syncPending:"변경 {n}건이 아직 충분한 릴레이에 저장되지 않았습니다. 이 기기에 보관 중이니 라이브러리 동기화를 다시 눌러주세요." }
+  en: { archive:"Personal archive", library:"Library", transfer:"Transfer desk", player:"Encrypted player", setupEye:"Private media control room", setupTitle:"Your film cabinet. Under your control.", setupText:"A browser-only workbench that encrypts your own videos before they leave this device.", keyTitle:"Unlock the cabinet", keyText:"Create a Nostr key securely on this device, or import a key you already own.", create:"Create local key", import:"Import existing key", createAction:"Generate a new private key", importAction:"Unlock with this key", keyPlaceholder:"Paste nsec… or 64-character hex private key", keyNote:"A new key is generated locally and never leaves this browser. Back it up: it cannot be recovered.", armed:"Cabinet armed", refresh:"Sync library", erase:"Erase key", copyKey:"Copy private key", copied:"Copied", noKey:"No private key to copy", dashboardEye:"Encrypted Blossom vault", dashboardTitle:"Film cabinet", dashboardDetail:"Each remote object is encrypted before upload. Decryption goes to temporary private storage for playback or one-file saving.", remote:"Encrypted reels", items:"items", emptyTitle:"No reels on the shelf", emptyText:"Stage a video and its encrypted remote copy will appear here.", stage:"Stage files", stageHint:"Drop videos here or choose from disk", stageNote:"Large files are encrypted and prepared as a stream", preparing:"Encrypting", upload:"Uploading encrypted container", complete:"Transfer complete", playerTitle:"Playback bay", playerEmpty:"Select an encrypted reel. It will be decrypted into private temporary storage before playback.", load:"Prepare playback", download:"Save one file", delete:"Delete", loaded:"Decrypted from remote storage", saving:"Decrypting to a single saved file", saved:"Saved as one complete file", unsupported:"This browser needs secure storage and a save-file dialog. Use a current Chromium desktop browser.", keyBad:"That does not look like a valid nsec or 64-character private key.", deleteTitle:"Remove this encrypted reel?", deleteText:"The request is signed with your Nostr key. If you are its final owner, it cannot be restored.", cancel:"Cancel", confirm:"Remove reel", connection:"Connection note", invalidContainer:"This remote object is not a MyMovieWorld encrypted video.", sourceTooLarge:"Select a video smaller than 1.45 GB so its encrypted container remains below the server limit.", videoFail:"This browser cannot decode this video (codec or container). Use “Save one file” and open it in a desktop player.", videoOk:"Decrypted from remote storage", delFailed:"The server did not delete this reel:", delLocalAsk:"Remove it from this library anyway? (The encrypted data may remain on the server.)", search:"Search titles…", shown:"shown", noMatch:"No encrypted reel matches this title.", selAll:"Select all", clear:"Clear", delSel:"Delete selected", confirmMany:"Delete {n} selected encrypted reels?", syncing:"Syncing…", syncDone:"Library synced", syncOffline:"Could not reach any relay. Local records are kept and will be retried.", syncPending:"{n} change(s) not yet confirmed by enough relays. Kept on this device; press Sync library to retry." },
+  ko: { archive:"개인 아카이브", library:"라이브러리", transfer:"전송 데스크", player:"암호화 재생", setupEye:"개인 미디어 제어실", setupTitle:"나의 필름 캐비닛. 내가 제어합니다.", setupText:"내 동영상이 기기를 떠나기 전에 브라우저에서 암호화되는 작업 공간입니다.", keyTitle:"캐비닛 잠금 해제", keyText:"이 기기에서 Nostr 키를 안전하게 생성하거나, 보유한 키를 불러오세요.", create:"로컬 키 생성", import:"기존 키 불러오기", createAction:"새 개인키 생성", importAction:"이 키로 잠금 해제", keyPlaceholder:"nsec… 또는 64자리 hex 개인키 붙여넣기", keyNote:"새 키는 기기에서 생성되며 이 브라우저를 떠나지 않습니다. 복구할 수 없으니 반드시 백업하세요.", armed:"캐비닛 준비 완료", refresh:"라이브러리 동기화", erase:"키 지우기", copyKey:"개인키 복사", copied:"복사됨", noKey:"복사할 개인키가 없습니다", dashboardEye:"암호화된 Blossom 보관함", dashboardTitle:"필름 캐비닛", dashboardDetail:"원격 객체는 전송 전 암호화됩니다. 재생과 단일 파일 저장을 위해서만 임시 비공개 저장소에서 복호화합니다.", remote:"암호화된 릴", items:"개", emptyTitle:"선반에 릴이 없습니다", emptyText:"동영상을 올리면 암호화된 원격 복사본이 여기에 표시됩니다.", stage:"파일 올리기", stageHint:"동영상을 놓거나 디스크에서 선택하세요", stageNote:"대용량 파일은 스트림 단위로 암호화·준비됩니다", preparing:"암호화 중", upload:"암호화 컨테이너 업로드 중", complete:"전송 완료", playerTitle:"재생 베이", playerEmpty:"암호화된 릴을 선택하세요. 재생 전에 비공개 임시 저장소에서 복호화합니다.", load:"재생 준비", download:"하나의 파일로 저장", delete:"삭제", loaded:"원격 저장소에서 복호화됨", saving:"단일 저장 파일로 복호화 중", saved:"하나의 완전한 파일로 저장됨", unsupported:"이 기능에는 보안 저장소와 저장 파일 창이 필요합니다. 최신 Chromium 데스크톱 브라우저를 사용하세요.", keyBad:"유효한 nsec 또는 64자리 개인키 형식이 아닙니다.", deleteTitle:"암호화된 릴을 삭제할까요?", deleteText:"요청은 Nostr 키로 서명됩니다. 내가 마지막 소유자라면 되돌릴 수 없습니다.", cancel:"취소", confirm:"릴 삭제", connection:"연결 안내", invalidContainer:"이 원격 객체는 MyMovieWorld 암호화 동영상이 아닙니다.", sourceTooLarge:"암호화 컨테이너가 서버 한도 안에 들도록 1.45 GB 미만 동영상을 선택하세요.", videoFail:"이 브라우저는 이 영상의 코덱/컨테이너를 재생할 수 없습니다. “하나의 파일로 저장” 후 데스크톱 플레이어로 여세요.", videoOk:"원격 저장소에서 복호화됨", delFailed:"서버에서 이 릴을 삭제하지 못했습니다:", delLocalAsk:"그래도 이 라이브러리 목록에서는 제거할까요? (암호화된 데이터가 서버에 남을 수 있습니다.)", search:"제목 검색…", shown:"표시", noMatch:"일치하는 암호화된 릴이 없습니다.", selAll:"전체 선택", clear:"선택 해제", delSel:"선택 삭제", confirmMany:"선택한 {n}개의 암호화된 릴을 삭제할까요?", syncing:"동기화 중…", syncDone:"동기화 완료", syncOffline:"릴레이에 연결할 수 없습니다. 이 기기의 기록은 보관되며 다시 시도합니다.", syncPending:"변경 {n}건이 아직 충분한 릴레이에 저장되지 않았습니다. 이 기기에 보관 중이니 라이브러리 동기화를 다시 눌러주세요." }
 };
 
 const state = { lang: localStorage.getItem("mymovieworld:lang") || "en", secret:null, pubkey:"", movies:[], active:null, playerURL:"", playerToken:"", busy:null, notice:null, pending:null, createMode:"create", keyValue:"", filter:"", picked:new Set(), catalog:{}, deleted:new Set(), syncing:false };
@@ -383,32 +383,44 @@ function updateBusy(name, progress, detail){
   if (caps[0]) caps[0].textContent = detail || "";
   if (caps[1]) caps[1].textContent = progress ? progress + "%" : "";
 }
-async function createContainer(file){
-  const root = await opfs();
+/* ===== 업로드: 임시파일(OPFS) 없이 메모리에서 32MB 파트씩 암호화 → 전송 ===== */
+const PART_SIZE = 32 * 1048576; /* each encrypted part is its own blob: stays under server/proxy size limits and each part gets a fresh auth event */
+const CHUNK_SIZE = 512 * 1024;
+async function* encryptedParts(file){
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const key = await derive(state.secret, salt);
-  const token = `mmw-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  const handle = await root.getFileHandle(token, { create:true });
-  const writer = await handle.createWritable();
   const header = { v:1, name:file.name, type:file.type || "video/mp4", size:file.size, salt:base64(salt) };
-  const put = bytes => writer.write(bytes);
-  await put(ENC.encode(MAGIC + "\n" + JSON.stringify(header) + "\n"));
-  const reader = file.stream().getReader();
-  let index = 0, done = 0, lastPct = -1;
-  try {
-    while (true){
-      const next = await reader.read(); if (next.done) break;
-      const iv = crypto.getRandomValues(new Uint8Array(12));
-      const enc = await crypto.subtle.encrypt({ name:"AES-GCM", iv, additionalData:ENC.encode(`${header.size}:${index}`) }, key, next.value);
-      await put(ENC.encode(JSON.stringify({ i:index, iv:base64(iv), data:base64(new Uint8Array(enc)) }) + "\n"));
-      done += next.value.length; index++;
-      const pct = Math.round(done / file.size * 62);
-      if (pct !== lastPct){ lastPct = pct; updateBusy(file.name, pct, t().preparing); }
+  let queue = [ENC.encode(MAGIC + "\n" + JSON.stringify(header) + "\n")], queued = queue[0].length, done = 0;
+  for (let index = 0; done < file.size; index++){
+    let chunk;
+    try { chunk = new Uint8Array(await file.slice(done, done + CHUNK_SIZE).arrayBuffer()); }
+    catch (e) {
+      throw Error((state.lang === "ko"
+        ? "원본 파일을 읽지 못했습니다. 파일을 기기 내부 저장소에 완전히 내려받은 뒤 다시 선택하세요."
+        : "Could not read the source file. Download it fully to this device and select it again.") + ` (${e.name})`);
     }
-  } finally { await writer.close(); }
-  return { root, token, staged: await handle.getFile(), header };
+    if (!chunk.length) throw Error(`Source file ended early at ${done} of ${file.size} bytes`);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const enc = await crypto.subtle.encrypt({ name:"AES-GCM", iv, additionalData:ENC.encode(`${header.size}:${index}`) }, key, chunk);
+    const line = ENC.encode(JSON.stringify({ i:index, iv:base64(iv), data:base64(new Uint8Array(enc)) }) + "\n");
+    queue.push(line); queued += line.length; done += chunk.length;
+    while (queued >= PART_SIZE){
+      const all = new Blob(queue);
+      const rest = new Uint8Array(await all.slice(PART_SIZE).arrayBuffer());
+      queue = [rest]; queued = rest.length;
+      yield { header, blob:all.slice(0, PART_SIZE), done };
+    }
+  }
+  if (queued) yield { header, blob:new Blob(queue), done };
 }
-const PART_SIZE = 32 * 1048576; /* each encrypted part is its own blob: stays under server/proxy size limits and each part gets a fresh auth event */
+/* 예전 버전의 업로드가 남긴 임시파일 정리 */
+(async () => {
+  try {
+    const root = await navigator.storage.getDirectory(), old = [];
+    for await (const name of root.keys()) if (name.startsWith("mmw-")) old.push(name);
+    for (const name of old) await root.removeEntry(name).catch(() => {});
+  } catch {}
+})();
 function putPart(blob, auth, onProgress){
   return new Promise((resolve, reject) => {
     const r = new XMLHttpRequest();
@@ -424,15 +436,15 @@ function putPart(blob, auth, onProgress){
     r.send(blob);
   });
 }
-async function uploadPart(blob, sha256, name, base, total, i, count){
+async function uploadPart(blob, sha256, onProgress, n){
   let last;
   for (let attempt = 0; attempt < 4; attempt++){
     try {
       const auth = await authorization("upload", sha256);
-      return await putPart(blob, auth, loaded => updateBusy(name, 62 + Math.round((base + loaded) / total * 38), `${t().upload} ${i + 1}/${count}`));
+      return await putPart(blob, auth, onProgress);
     } catch (e){ last = e; if (!e.retry) break; await new Promise(r => setTimeout(r, 800 * 2 ** attempt)); }
   }
-  throw Error(`${last.message} [part ${i + 1}/${count}]`);
+  throw Error(`${last.message} [part ${n}]`);
 }
 async function removePart(p){
   let err = null;
@@ -450,23 +462,24 @@ async function removePart(p){
 }
 async function stageUpload(file){
   if (!file.type.startsWith("video/")){ setNotice("Video MIME type required.", true); return false; }
-  if (!isSupported()){ setNotice(t().unsupported, true); return false; }
-  let stage = null; const parts = [];
+  if (!window.isSecureContext || !window.crypto?.subtle){ setNotice(t().unsupported, true); return false; }
+  const parts = []; let header = null, total = 0, uploaded = 0;
+  const percent = bytes => Math.max(1, Math.min(99, Math.floor(bytes / (file.size || 1) * 100)));
   try {
     updateBusy(file.name, 1, t().preparing);
-    stage = await createContainer(file);
-    const total = stage.staged.size, count = Math.max(1, Math.ceil(total / PART_SIZE));
-    for (let i = 0; i < count; i++){
-      const blob = stage.staged.slice(i * PART_SIZE, Math.min(total, (i + 1) * PART_SIZE));
+    for await (const part of encryptedParts(file)){
+      header = part.header;
+      const blob = part.blob, n = parts.length + 1, span = part.done - uploaded;
       const sha256 = hex(await sha(new Uint8Array(await blob.arrayBuffer())));
-      const d = await uploadPart(blob, sha256, file.name, i * PART_SIZE, total, i, count);
-      if (d.sha256 && d.sha256 !== sha256) throw Error(`Server hash mismatch [part ${i + 1}/${count}]`);
-      if (d.size != null && Number(d.size) !== blob.size) throw Error(`Server stored ${d.size} bytes, expected ${blob.size} [part ${i + 1}/${count}]`);
+      const d = await uploadPart(blob, sha256, loaded => updateBusy(file.name, percent(uploaded + span * Math.min(1, loaded / blob.size)), `${t().upload} #${n}`), n);
+      if (d.sha256 && d.sha256 !== sha256) throw Error(`Server hash mismatch [part ${n}]`);
+      if (d.size != null && Number(d.size) !== blob.size) throw Error(`Server stored ${d.size} bytes, expected ${blob.size} [part ${n}]`);
       parts.push({ sha256: d.sha256 || sha256, url: d.url || `${CDN}/${sha256}`, size: blob.size });
+      total += blob.size; uploaded = part.done;
+      updateBusy(file.name, percent(uploaded), t().preparing);
     }
-    await stage.root.removeEntry(stage.token);
     const first = parts[0], when = Math.floor(Date.now() / 1000);
-    state.catalog[first.sha256] = { ...stage.header, parts, url:first.url, encryptedSize:total, uploaded:when, owner:state.pubkey };
+    state.catalog[first.sha256] = { ...header, parts, url:first.url, encryptedSize:total, uploaded:when, owner:state.pubkey };
     addPending(first.sha256, state.catalog[first.sha256]);
     const d = { sha256:first.sha256, url:first.url, size:total, type:"text/plain", uploaded:when };
     state.movies = [d, ...state.movies.filter(m => m.sha256 !== d.sha256)];
@@ -476,7 +489,6 @@ async function stageUpload(file){
     return true;
   } catch (e) {
     state.busy = null;
-    if (stage) try { await stage.root.removeEntry(stage.token); } catch {}
     for (const p of parts) removePart(p).catch(() => {});
     setNotice(e.message || "Upload failed", true);
     return false;
