@@ -103,6 +103,8 @@
 const CDN = "https://blossom.primal.net";
 const KEY_STORE = "mymovieworld:nostr-private-key";
 const CATALOG_STORE = "mymovieworld:encrypted-catalog";
+const RELAYS = ["wss://relay.damus.io", "wss://nos.lol", "wss://relay.primal.net"];
+const SYNC_KIND = 30078, SYNC_TAG = "mymovwo", SYNC_QUORUM = 2; /* local data is erased only after this many relays hold it */
 const MAGIC = "MYMOVIEWORLD-ENCRYPTED-1";
 const MAX_SOURCE = 1.45 * 1073741824;
 const ENC = new TextEncoder();
@@ -111,28 +113,32 @@ const P = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2Fn;
 const G = { x: 0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798n, y: 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8n };
 
 const TEXT = {
-  en: { archive:"Personal archive", library:"Library", transfer:"Transfer desk", player:"Encrypted player", setupEye:"Private media control room", setupTitle:"Your film cabinet. Under your control.", setupText:"A browser-only workbench that encrypts your own videos before they leave this device.", keyTitle:"Unlock the cabinet", keyText:"Create a Nostr key securely on this device, or import a key you already own.", create:"Create local key", import:"Import existing key", createAction:"Generate a new private key", importAction:"Unlock with this key", keyPlaceholder:"Paste nsec… or 64-character hex private key", keyNote:"A new key is generated locally and never leaves this browser. Back it up: it cannot be recovered.", armed:"Cabinet armed", refresh:"Sync library", erase:"Erase key", copyKey:"Copy private key", copied:"Copied", noKey:"No private key to copy", dashboardEye:"Encrypted Blossom vault", dashboardTitle:"Film cabinet", dashboardDetail:"Each remote object is encrypted before upload. Decryption goes to temporary private storage for playback or one-file saving.", remote:"Encrypted reels", items:"items", emptyTitle:"No reels on the shelf", emptyText:"Stage a video and its encrypted remote copy will appear here.", stage:"Stage files", stageHint:"Drop videos here or choose from disk", stageNote:"Large files are encrypted and prepared as a stream", preparing:"Encrypting into private temporary storage", upload:"Uploading encrypted container", complete:"Transfer complete", playerTitle:"Playback bay", playerEmpty:"Select an encrypted reel. It will be decrypted into private temporary storage before playback.", load:"Prepare playback", download:"Save one file", delete:"Delete", loaded:"Decrypted from remote storage", saving:"Decrypting to a single saved file", saved:"Saved as one complete file", unsupported:"This browser needs secure storage and a save-file dialog. Use a current Chromium desktop browser.", keyBad:"That does not look like a valid nsec or 64-character private key.", deleteTitle:"Remove this encrypted reel?", deleteText:"The request is signed with your Nostr key. If you are its final owner, it cannot be restored.", cancel:"Cancel", confirm:"Remove reel", connection:"Connection note", invalidContainer:"This remote object is not a MyMovieWorld encrypted video.", sourceTooLarge:"Select a video smaller than 1.45 GB so its encrypted container remains below the server limit.", videoFail:"This browser cannot decode this video (codec or container). Use “Save one file” and open it in a desktop player.", videoOk:"Decrypted from remote storage", delFailed:"The server did not delete this reel:", delLocalAsk:"Remove it from this library anyway? (The encrypted data may remain on the server.)", search:"Search titles…", shown:"shown", noMatch:"No encrypted reel matches this title.", selAll:"Select all", clear:"Clear", delSel:"Delete selected", confirmMany:"Delete {n} selected encrypted reels?" },
-  ko: { archive:"개인 아카이브", library:"라이브러리", transfer:"전송 데스크", player:"암호화 재생", setupEye:"개인 미디어 제어실", setupTitle:"나의 필름 캐비닛. 내가 제어합니다.", setupText:"내 동영상이 기기를 떠나기 전에 브라우저에서 암호화되는 작업 공간입니다.", keyTitle:"캐비닛 잠금 해제", keyText:"이 기기에서 Nostr 키를 안전하게 생성하거나, 보유한 키를 불러오세요.", create:"로컬 키 생성", import:"기존 키 불러오기", createAction:"새 개인키 생성", importAction:"이 키로 잠금 해제", keyPlaceholder:"nsec… 또는 64자리 hex 개인키 붙여넣기", keyNote:"새 키는 기기에서 생성되며 이 브라우저를 떠나지 않습니다. 복구할 수 없으니 반드시 백업하세요.", armed:"캐비닛 준비 완료", refresh:"라이브러리 동기화", erase:"키 지우기", copyKey:"개인키 복사", copied:"복사됨", noKey:"복사할 개인키가 없습니다", dashboardEye:"암호화된 Blossom 보관함", dashboardTitle:"필름 캐비닛", dashboardDetail:"원격 객체는 전송 전 암호화됩니다. 재생과 단일 파일 저장을 위해서만 임시 비공개 저장소에서 복호화합니다.", remote:"암호화된 릴", items:"개", emptyTitle:"선반에 릴이 없습니다", emptyText:"동영상을 올리면 암호화된 원격 복사본이 여기에 표시됩니다.", stage:"파일 올리기", stageHint:"동영상을 놓거나 디스크에서 선택하세요", stageNote:"대용량 파일은 스트림 단위로 암호화·준비됩니다", preparing:"비공개 임시 저장소에 암호화 중", upload:"암호화 컨테이너 업로드 중", complete:"전송 완료", playerTitle:"재생 베이", playerEmpty:"암호화된 릴을 선택하세요. 재생 전에 비공개 임시 저장소에서 복호화합니다.", load:"재생 준비", download:"하나의 파일로 저장", delete:"삭제", loaded:"원격 저장소에서 복호화됨", saving:"단일 저장 파일로 복호화 중", saved:"하나의 완전한 파일로 저장됨", unsupported:"이 기능에는 보안 저장소와 저장 파일 창이 필요합니다. 최신 Chromium 데스크톱 브라우저를 사용하세요.", keyBad:"유효한 nsec 또는 64자리 개인키 형식이 아닙니다.", deleteTitle:"암호화된 릴을 삭제할까요?", deleteText:"요청은 Nostr 키로 서명됩니다. 내가 마지막 소유자라면 되돌릴 수 없습니다.", cancel:"취소", confirm:"릴 삭제", connection:"연결 안내", invalidContainer:"이 원격 객체는 MyMovieWorld 암호화 동영상이 아닙니다.", sourceTooLarge:"암호화 컨테이너가 서버 한도 안에 들도록 1.45 GB 미만 동영상을 선택하세요.", videoFail:"이 브라우저는 이 영상의 코덱/컨테이너를 재생할 수 없습니다. “하나의 파일로 저장” 후 데스크톱 플레이어로 여세요.", videoOk:"원격 저장소에서 복호화됨", delFailed:"서버에서 이 릴을 삭제하지 못했습니다:", delLocalAsk:"그래도 이 라이브러리 목록에서는 제거할까요? (암호화된 데이터가 서버에 남을 수 있습니다.)", search:"제목 검색…", shown:"표시", noMatch:"일치하는 암호화된 릴이 없습니다.", selAll:"전체 선택", clear:"선택 해제", delSel:"선택 삭제", confirmMany:"선택한 {n}개의 암호화된 릴을 삭제할까요?" }
+  en: { archive:"Personal archive", library:"Library", transfer:"Transfer desk", player:"Encrypted player", setupEye:"Private media control room", setupTitle:"Your film cabinet. Under your control.", setupText:"A browser-only workbench that encrypts your own videos before they leave this device.", keyTitle:"Unlock the cabinet", keyText:"Create a Nostr key securely on this device, or import a key you already own.", create:"Create local key", import:"Import existing key", createAction:"Generate a new private key", importAction:"Unlock with this key", keyPlaceholder:"Paste nsec… or 64-character hex private key", keyNote:"A new key is generated locally and never leaves this browser. Back it up: it cannot be recovered.", armed:"Cabinet armed", refresh:"Sync library", erase:"Erase key", copyKey:"Copy private key", copied:"Copied", noKey:"No private key to copy", dashboardEye:"Encrypted Blossom vault", dashboardTitle:"Film cabinet", dashboardDetail:"Each remote object is encrypted before upload. Decryption goes to temporary private storage for playback or one-file saving.", remote:"Encrypted reels", items:"items", emptyTitle:"No reels on the shelf", emptyText:"Stage a video and its encrypted remote copy will appear here.", stage:"Stage files", stageHint:"Drop videos here or choose from disk", stageNote:"Large files are encrypted and prepared as a stream", preparing:"Encrypting into private temporary storage", upload:"Uploading encrypted container", complete:"Transfer complete", playerTitle:"Playback bay", playerEmpty:"Select an encrypted reel. It will be decrypted into private temporary storage before playback.", load:"Prepare playback", download:"Save one file", delete:"Delete", loaded:"Decrypted from remote storage", saving:"Decrypting to a single saved file", saved:"Saved as one complete file", unsupported:"This browser needs secure storage and a save-file dialog. Use a current Chromium desktop browser.", keyBad:"That does not look like a valid nsec or 64-character private key.", deleteTitle:"Remove this encrypted reel?", deleteText:"The request is signed with your Nostr key. If you are its final owner, it cannot be restored.", cancel:"Cancel", confirm:"Remove reel", connection:"Connection note", invalidContainer:"This remote object is not a MyMovieWorld encrypted video.", sourceTooLarge:"Select a video smaller than 1.45 GB so its encrypted container remains below the server limit.", videoFail:"This browser cannot decode this video (codec or container). Use “Save one file” and open it in a desktop player.", videoOk:"Decrypted from remote storage", delFailed:"The server did not delete this reel:", delLocalAsk:"Remove it from this library anyway? (The encrypted data may remain on the server.)", search:"Search titles…", shown:"shown", noMatch:"No encrypted reel matches this title.", selAll:"Select all", clear:"Clear", delSel:"Delete selected", confirmMany:"Delete {n} selected encrypted reels?", syncing:"Syncing…", syncDone:"Library synced", syncOffline:"Could not reach any relay. Local records are kept and will be retried.", syncPending:"{n} change(s) not yet confirmed by enough relays. Kept on this device; press Sync library to retry." },
+  ko: { archive:"개인 아카이브", library:"라이브러리", transfer:"전송 데스크", player:"암호화 재생", setupEye:"개인 미디어 제어실", setupTitle:"나의 필름 캐비닛. 내가 제어합니다.", setupText:"내 동영상이 기기를 떠나기 전에 브라우저에서 암호화되는 작업 공간입니다.", keyTitle:"캐비닛 잠금 해제", keyText:"이 기기에서 Nostr 키를 안전하게 생성하거나, 보유한 키를 불러오세요.", create:"로컬 키 생성", import:"기존 키 불러오기", createAction:"새 개인키 생성", importAction:"이 키로 잠금 해제", keyPlaceholder:"nsec… 또는 64자리 hex 개인키 붙여넣기", keyNote:"새 키는 기기에서 생성되며 이 브라우저를 떠나지 않습니다. 복구할 수 없으니 반드시 백업하세요.", armed:"캐비닛 준비 완료", refresh:"라이브러리 동기화", erase:"키 지우기", copyKey:"개인키 복사", copied:"복사됨", noKey:"복사할 개인키가 없습니다", dashboardEye:"암호화된 Blossom 보관함", dashboardTitle:"필름 캐비닛", dashboardDetail:"원격 객체는 전송 전 암호화됩니다. 재생과 단일 파일 저장을 위해서만 임시 비공개 저장소에서 복호화합니다.", remote:"암호화된 릴", items:"개", emptyTitle:"선반에 릴이 없습니다", emptyText:"동영상을 올리면 암호화된 원격 복사본이 여기에 표시됩니다.", stage:"파일 올리기", stageHint:"동영상을 놓거나 디스크에서 선택하세요", stageNote:"대용량 파일은 스트림 단위로 암호화·준비됩니다", preparing:"비공개 임시 저장소에 암호화 중", upload:"암호화 컨테이너 업로드 중", complete:"전송 완료", playerTitle:"재생 베이", playerEmpty:"암호화된 릴을 선택하세요. 재생 전에 비공개 임시 저장소에서 복호화합니다.", load:"재생 준비", download:"하나의 파일로 저장", delete:"삭제", loaded:"원격 저장소에서 복호화됨", saving:"단일 저장 파일로 복호화 중", saved:"하나의 완전한 파일로 저장됨", unsupported:"이 기능에는 보안 저장소와 저장 파일 창이 필요합니다. 최신 Chromium 데스크톱 브라우저를 사용하세요.", keyBad:"유효한 nsec 또는 64자리 개인키 형식이 아닙니다.", deleteTitle:"암호화된 릴을 삭제할까요?", deleteText:"요청은 Nostr 키로 서명됩니다. 내가 마지막 소유자라면 되돌릴 수 없습니다.", cancel:"취소", confirm:"릴 삭제", connection:"연결 안내", invalidContainer:"이 원격 객체는 MyMovieWorld 암호화 동영상이 아닙니다.", sourceTooLarge:"암호화 컨테이너가 서버 한도 안에 들도록 1.45 GB 미만 동영상을 선택하세요.", videoFail:"이 브라우저는 이 영상의 코덱/컨테이너를 재생할 수 없습니다. “하나의 파일로 저장” 후 데스크톱 플레이어로 여세요.", videoOk:"원격 저장소에서 복호화됨", delFailed:"서버에서 이 릴을 삭제하지 못했습니다:", delLocalAsk:"그래도 이 라이브러리 목록에서는 제거할까요? (암호화된 데이터가 서버에 남을 수 있습니다.)", search:"제목 검색…", shown:"표시", noMatch:"일치하는 암호화된 릴이 없습니다.", selAll:"전체 선택", clear:"선택 해제", delSel:"선택 삭제", confirmMany:"선택한 {n}개의 암호화된 릴을 삭제할까요?", syncing:"동기화 중…", syncDone:"동기화 완료", syncOffline:"릴레이에 연결할 수 없습니다. 이 기기의 기록은 보관되며 다시 시도합니다.", syncPending:"변경 {n}건이 아직 충분한 릴레이에 저장되지 않았습니다. 이 기기에 보관 중이니 라이브러리 동기화를 다시 눌러주세요." }
 };
 
-const state = { lang: localStorage.getItem("mymovieworld:lang") || "en", secret:null, pubkey:"", movies:[], active:null, playerURL:"", playerToken:"", busy:null, notice:null, pending:null, createMode:"create", keyValue:"", filter:"", picked:new Set(), catalog:{} };
+const state = { lang: localStorage.getItem("mymovieworld:lang") || "en", secret:null, pubkey:"", movies:[], active:null, playerURL:"", playerToken:"", busy:null, notice:null, pending:null, createMode:"create", keyValue:"", filter:"", picked:new Set(), catalog:{}, deleted:new Set(), syncing:false };
 const app = document.getElementById("app");
 const t = () => TEXT[state.lang] || TEXT.en;
 const esc = s => String(s).replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[c]));
 
 /* ---------- catalog ---------- */
-const catalogKey = pk => `${CATALOG_STORE}:${pk}`;
+const catalogKey = pk => `${CATALOG_STORE}:${pk}`;              /* uploads not yet on relays */
+const deleteKey = pk => `${CATALOG_STORE}:pending-delete:${pk}`; /* deletions not yet on relays */
 function parseCatalog(k){ try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch { return {}; } }
+function writeStore(k, v){ Object.keys(v).length ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); }
 function readCatalog(pk){
   if (!pk) return {};
-  const scoped = parseCatalog(catalogKey(pk));
-  if (Object.keys(scoped).length) return scoped;
-  const legacy = parseCatalog(CATALOG_STORE);
-  const migrated = Object.fromEntries(Object.entries(legacy).filter(([, e]) => e && e.owner === pk));
-  if (Object.keys(migrated).length) localStorage.setItem(catalogKey(pk), JSON.stringify(migrated));
-  return migrated;
+  const scoped = parseCatalog(catalogKey(pk)), legacy = parseCatalog(CATALOG_STORE);
+  let moved = false;
+  for (const [h, e] of Object.entries(legacy)){
+    if (e && e.owner === pk){ scoped[h] = scoped[h] || e; delete legacy[h]; moved = true; }
+  }
+  if (moved){ writeStore(catalogKey(pk), scoped); writeStore(CATALOG_STORE, legacy); }
+  for (const h of Object.keys(parseCatalog(deleteKey(pk)))) delete scoped[h];
+  return scoped;
 }
-function saveCatalog(){ if (state.pubkey) localStorage.setItem(catalogKey(state.pubkey), JSON.stringify(state.catalog)); }
+function addPending(id, entry){ const k = catalogKey(state.pubkey), v = parseCatalog(k); v[id] = entry; writeStore(k, v); }
 function setNotice(message, error = false){ state.notice = message ? { message, error } : null; render(); }
 const size = n => n >= 1073741824 ? `${(n/1073741824).toFixed(2)} GB` : `${(n/1048576).toFixed(1)} MB`;
 const date = u => new Intl.DateTimeFormat(state.lang === "ko" ? "ko-KR" : "en-GB", { dateStyle:"medium" }).format(new Date(u * 1000));
@@ -168,8 +174,8 @@ function renderCabinet(){
   const tools = state.movies.length ? `<label class="reel-search"><input id="reel-search" type="search" autocomplete="off" value="${esc(state.filter)}" placeholder="${x.search}" aria-label="${x.search}"><span class="mono" id="reel-result"></span></label><div class="batch-controls"><button type="button" id="batch-all"></button><button type="button" class="batch-delete" id="batch-delete"></button></div>` : "";
   app.innerHTML = `<main class="app"><aside class="rail"><a class="brand" href="#library"><i class="mark"></i>MyMovieWorld</a><p class="rail-caption">${x.archive}</p>
   <nav class="nav"><button class="active" data-scroll="library"><b>01</b>${x.library}</button><button data-scroll="transfer"><b>02</b>${x.transfer}</button><button data-scroll="player"><b>03</b>${x.player}</button></nav>
-  <div class="rail-status"><div><span class="dot"></span>${x.armed}</div><p>${state.pubkey.slice(0,18)}…</p><div class="rail-actions"><button class="mini" data-action="copy-key">⧉ ${x.copyKey}</button><button class="mini" data-action="sync">${x.refresh}</button><button class="mini" data-action="erase">${x.erase}</button></div></div></aside>
-  <section class="main"><div class="utility"><div class="lang"><button data-lang="en" class="${state.lang==="en"?"active":""}">EN</button><button data-lang="ko" class="${state.lang==="ko"?"active":""}">KO</button></div></div>
+  <div class="rail-status"><div><span class="dot"></span><span id="sync-state">${state.syncing?x.syncing:x.armed}</span></div><p>${state.pubkey.slice(0,18)}…</p><div class="rail-actions"><button class="mini" data-action="copy-key">⧉ ${x.copyKey}</button><button class="mini" data-action="sync">${x.refresh}</button><button class="mini" data-action="erase">${x.erase}</button></div></div></aside>
+  <section class="main"><div class="utility"><button class="quiet" style="margin-right:auto" data-action="sync">${state.syncing?x.syncing:x.refresh}</button><div class="lang"><button data-lang="en" class="${state.lang==="en"?"active":""}">EN</button><button data-lang="ko" class="${state.lang==="ko"?"active":""}">KO</button></div></div>
   <header class="dash-title"><div><p class="eyebrow">${x.dashboardEye}</p><h1>${x.dashboardTitle}</h1></div><p class="dash-detail">${x.dashboardDetail}</p></header>
   <div class="grid"><section class="module" id="library"><div class="module-head"><h2>${x.remote}</h2><span class="mono">${state.movies.length} ${x.items}</span>${tools}</div><div class="library" id="reel-list">${rows}</div></section>
   <div class="stack"><section class="module upload" id="transfer"><div class="module-head"><h2>${x.stage}</h2><span class="mono">PUT /upload</span></div><div class="upload-zone" id="drop-zone">${transfer}</div></section>
@@ -263,7 +269,7 @@ function action(name, el){
   else if (name === "copy-key"){ copyKey(el); }
   else if (name === "erase"){
     localStorage.removeItem(KEY_STORE);
-    Object.assign(state, { secret:null, pubkey:"", movies:[], active:null, notice:null, filter:"" });
+    Object.assign(state, { secret:null, pubkey:"", movies:[], active:null, notice:null, filter:"", catalog:{}, deleted:new Set(), syncing:false });
     state.picked.clear(); clearPlayer(); render();
   }
   else if (name === "notice-close"){ state.notice = null; render(); }
@@ -461,12 +467,12 @@ async function stageUpload(file){
     await stage.root.removeEntry(stage.token);
     const first = parts[0], when = Math.floor(Date.now() / 1000);
     state.catalog[first.sha256] = { ...stage.header, parts, url:first.url, encryptedSize:total, uploaded:when, owner:state.pubkey };
-    saveCatalog();
+    addPending(first.sha256, state.catalog[first.sha256]);
     const d = { sha256:first.sha256, url:first.url, size:total, type:"text/plain", uploaded:when };
     state.movies = [d, ...state.movies.filter(m => m.sha256 !== d.sha256)];
     state.active = d;
     state.busy = { name:file.name, progress:100, detail:t().complete };
-    render();
+    sync();
     return true;
   } catch (e) {
     state.busy = null;
@@ -556,7 +562,7 @@ async function preparePlayback(hash){
     { const f = await ready.handle.getFile(); state.playerURL = URL.createObjectURL(f.slice(0, f.size, ready.header.type || "video/mp4")); }
     state.playerToken = ready.token;
     state.catalog[movie.sha256] = { ...state.catalog[movie.sha256], ...ready.header };
-    saveCatalog(); state.active = movie; state.busy = null; render();
+    state.active = movie; state.busy = null; render();
   } catch (e) { state.busy = null; setNotice(e.message || "Playback preparation failed", true); }
 }
 async function saveMovie(hash){
@@ -570,7 +576,7 @@ async function saveMovie(hash){
     const out = await dest.createWritable();
     await (await ready.handle.getFile()).stream().pipeTo(out);
     await ready.root.removeEntry(ready.token);
-    state.catalog[hash] = { ...state.catalog[hash], ...ready.header }; saveCatalog();
+    state.catalog[hash] = { ...state.catalog[hash], ...ready.header };
     state.busy = { name:ready.header.name, progress:100, detail:t().saved }; render();
     setTimeout(() => { if (state.busy?.progress === 100){ state.busy = null; render(); } }, 2000);
   } catch (e) { state.busy = null; if (!(e instanceof DOMException && e.name === "AbortError")) setNotice(e.message || "Save failed", true); else render(); }
@@ -578,7 +584,9 @@ async function saveMovie(hash){
 async function dropLocal(movie){
   state.movies = state.movies.filter(m => m.sha256 !== movie.sha256);
   delete state.catalog[movie.sha256]; state.picked.delete(movie.sha256);
-  saveCatalog();
+  state.deleted.add(movie.sha256);
+  const queue = parseCatalog(deleteKey(state.pubkey)); queue[movie.sha256] = 1; writeStore(deleteKey(state.pubkey), queue);
+  const pending = parseCatalog(catalogKey(state.pubkey)); delete pending[movie.sha256]; writeStore(catalogKey(state.pubkey), pending);
   if (state.active?.sha256 === movie.sha256){ state.active = state.movies[0] || null; await clearPlayer(); }
 }
 async function removeRemote(movie){
@@ -587,17 +595,17 @@ async function removeRemote(movie){
   while (left.length){
     await removePart(left[0]);
     left.shift();
-    if (entry?.parts){ entry.parts = [...left]; saveCatalog(); } /* a retry resumes where it stopped */
+    if (entry?.parts) entry.parts = [...left]; /* a retry resumes where it stopped */
   }
   await dropLocal(movie);
 }
 async function deleteMovie(movie){
   state.pending = null;
-  try { await removeRemote(movie); render(); }
+  try { await removeRemote(movie); sync(); }
   catch (e) {
     if (window.confirm(`${t().delFailed}\n${e.message}\n\n${t().delLocalAsk}`)) await dropLocal(movie);
-    else state.notice = { message:e.message || "Delete failed", error:true };
-    render();
+    else { state.notice = { message:e.message || "Delete failed", error:true }; render(); return; }
+    sync();
   }
 }
 async function deleteMany(hashes){
@@ -608,22 +616,181 @@ async function deleteMany(hashes){
   }
   if (failed.length){
     if (window.confirm(`${t().delFailed} ${failed.length}/${hashes.length}\n${reason}\n\n${t().delLocalAsk}`)){ for (const m of failed) await dropLocal(m); }
-    else state.notice = { message:reason || "Delete failed", error:true };
+    else { sync(); syncChain.then(() => { state.notice = { message:reason || "Delete failed", error:true }; render(); }); return; }
   }
-  render();
+  sync();
 }
-function sync(){
-  if (!state.secret) return;
+function showMovies(){
+  const before = state.movies.map(m => m.sha256).join();
   state.movies = Object.entries(state.catalog)
-    .filter(([, e]) => !e.owner || e.owner === state.pubkey)
+    .filter(([h, e]) => !state.deleted.has(h) && (!e.owner || e.owner === state.pubkey))
     .map(([sha256, e]) => ({ sha256, url:e.url || `${CDN}/${sha256}`, size:Number(e.encryptedSize || e.size || 0), type:"text/plain", uploaded:Number(e.uploaded || 0) }))
     .sort((a, b) => b.uploaded - a.uploaded);
-  state.active = state.movies.find(x => x.sha256 === state.active?.sha256) || state.movies[0] || null;
-  state.busy = null; state.notice = null; render();
+  for (const h of [...state.picked]) if (!state.movies.some(m => m.sha256 === h)) state.picked.delete(h);
+  const activeId = state.active?.sha256;
+  state.active = state.movies.find(x => x.sha256 === activeId) || state.movies[0] || null;
+  if (activeId && state.active?.sha256 !== activeId) clearPlayer();
+  return before !== state.movies.map(m => m.sha256).join();
+}
+
+/* ---------- relay sync (encrypted catalog on Nostr) ---------- */
+async function catalogCipher(secret){
+  const source = await crypto.subtle.importKey("raw", secret, "HKDF", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name:"HKDF", hash:"SHA-256", salt:ENC.encode("mymovwo"), info:ENC.encode("MyMovWo catalog v1") }, source, { name:"AES-GCM", length:256 }, false, ["encrypt","decrypt"]);
+}
+async function seal(secret, id, body, createdAt){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const enc = await crypto.subtle.encrypt({ name:"AES-GCM", iv }, await catalogCipher(secret), ENC.encode(JSON.stringify({ ...body, id })));
+  return sign(secret, { kind:SYNC_KIND, created_at:createdAt, tags:[["d",`${SYNC_TAG}:${id}`],["t",SYNC_TAG]], content:base64(concat(iv, new Uint8Array(enc))) });
+}
+async function unseal(cipher, event){
+  try {
+    const raw = unbase64(event.content);
+    const plain = await crypto.subtle.decrypt({ name:"AES-GCM", iv:raw.subarray(0, 12) }, cipher, raw.subarray(12));
+    const body = JSON.parse(new TextDecoder().decode(plain));
+    return event.tags.some(x => x[0] === "d" && x[1] === `${SYNC_TAG}:${body.id}`) ? body : null;
+  } catch { return null; }
+}
+function openRelay(url){
+  return new Promise((resolve, reject) => {
+    let ws; try { ws = new WebSocket(url); } catch (e) { reject(e); return; }
+    const timer = setTimeout(() => { ws.close(); reject(Error("timeout")); }, 7000);
+    ws.onopen = () => { clearTimeout(timer); resolve(ws); };
+    ws.onerror = ws.onclose = () => { clearTimeout(timer); reject(Error("connection failed")); };
+  });
+}
+/* send one message and collect replies until done(msg) returns something */
+function ask(ws, message, done){
+  return new Promise((resolve, reject) => {
+    if (ws.readyState !== 1){ reject(Error("closed")); return; }
+    let timer;
+    const finish = (fn, v) => { clearTimeout(timer); ws.removeEventListener("message", onMsg); ws.removeEventListener("close", onClose); fn(v); };
+    const arm = () => { clearTimeout(timer); timer = setTimeout(() => finish(reject, Error("timeout")), 8000); };
+    const onClose = () => finish(reject, Error("closed"));
+    const onMsg = e => {
+      let m; try { m = JSON.parse(e.data); } catch { return; }
+      arm();
+      const out = done(m); if (out !== undefined) finish(resolve, out);
+    };
+    ws.addEventListener("message", onMsg); ws.addEventListener("close", onClose);
+    arm(); ws.send(JSON.stringify(message));
+  });
+}
+async function queryRelay(ws, author){
+  const seen = new Map(); let until;
+  for (let page = 0; page < 30; page++){
+    const sub = "mmw" + Math.random().toString(36).slice(2, 10), batch = [];
+    await ask(ws, ["REQ", sub, { kinds:[SYNC_KIND], authors:[author], "#t":[SYNC_TAG], limit:500, ...(until ? { until } : {}) }], m => {
+      if (m[1] !== sub) return;
+      if (m[0] === "EVENT"){ batch.push(m[2]); return; }
+      if (m[0] === "EOSE") return true;
+      if (m[0] === "CLOSED") throw Error(m[2]);
+    });
+    ws.send(JSON.stringify(["CLOSE", sub]));
+    const fresh = batch.filter(e => e.pubkey === author && !seen.has(e.id));
+    if (!fresh.length) break;
+    fresh.forEach(e => seen.set(e.id, e));
+    until = Math.min(...batch.map(e => e.created_at));
+  }
+  return [...seen.values()];
+}
+const publish = (ws, event) => ask(ws, ["EVENT", event], m => m[0] === "OK" && m[1] === event.id ? !!m[2] : undefined).catch(() => false);
+
+/* returns id -> { body, event, holders:Set(relay) }; a deletion always beats a live record */
+async function pull(relays, secret, author){
+  const cipher = await catalogCipher(secret), records = new Map(), alive = [];
+  await Promise.all(relays.map(async r => {
+    let events; try { events = await queryRelay(r.ws, author); } catch { return; }
+    alive.push(r);
+    for (const event of events){
+      const body = await unseal(cipher, event); if (!body) continue;
+      const cur = records.get(body.id);
+      const wins = !cur || (!!body.deleted !== !!cur.body.deleted ? !!body.deleted : event.created_at > cur.event.created_at);
+      if (wins) records.set(body.id, { body, event, holders:new Set([r.url]) });
+      else if (cur.event.id === event.id) cur.holders.add(r.url);
+    }
+  }));
+  return { records, alive };
+}
+
+async function syncOnce(){
+  const secret = state.secret, author = state.pubkey;
+  const same = () => state.pubkey === author && state.secret;
+  const opened = await Promise.allSettled(RELAYS.map(async url => ({ url, ws:await openRelay(url) })));
+  const relays = opened.filter(x => x.status === "fulfilled").map(x => x.value);
+  try {
+    let { records, alive } = await pull(relays, secret, author);
+    if (!same()) return;
+    if (!alive.length) throw Error(t().syncOffline);
+    const apply = () => {
+      const catalog = {};
+      for (const [id, r] of records){
+        if (r.body.deleted) state.deleted.add(id);
+        else if (r.body.entry) catalog[id] = r.body.entry;
+      }
+      for (const id of Object.keys(parseCatalog(deleteKey(author)))) state.deleted.add(id);
+      Object.assign(catalog, readCatalog(author));
+      for (const id of state.deleted) delete catalog[id];
+      state.catalog = catalog;
+    };
+    apply();
+
+    /* 1) upload what exists only in this browser */
+    const now = () => Math.floor(Date.now() / 1000);
+    const outbox = [];
+    for (const [id, entry] of Object.entries(readCatalog(author))){
+      if (state.deleted.has(id) || records.has(id)) continue;
+      outbox.push(await seal(secret, id, { entry:{ ...entry, owner:author } }, now()));
+    }
+    for (const id of Object.keys(parseCatalog(deleteKey(author)))){
+      const cur = records.get(id);
+      if (cur?.body.deleted) continue;
+      outbox.push(await seal(secret, id, { deleted:true }, Math.max(now(), (cur?.event.created_at || 0) + 1)));
+    }
+    for (const r of alive){
+      for (const event of outbox) await publish(r.ws, event);
+      /* copy records this relay is missing */
+      for (const rec of records.values()) if (!rec.holders.has(r.url)) await publish(r.ws, rec.event);
+    }
+
+    /* 2) read back, then erase only what the relays really hold */
+    ({ records } = await pull(alive, secret, author));
+    const pending = parseCatalog(catalogKey(author)), removals = parseCatalog(deleteKey(author));
+    for (const [id, r] of records){
+      if (r.holders.size < SYNC_QUORUM) continue;
+      if (r.body.deleted){ delete removals[id]; delete pending[id]; }
+      else delete pending[id];
+    }
+    writeStore(catalogKey(author), pending); writeStore(deleteKey(author), removals);
+    if (!same()) return;
+    /* keep what was already shown if a read-back missed it */
+    const shown = state.catalog;
+    apply();
+    for (const [id, e] of Object.entries(shown)) if (!state.catalog[id] && !state.deleted.has(id)) state.catalog[id] = e;
+
+    const left = Object.keys(pending).length + Object.keys(removals).length;
+    if (left) state.notice = { message:t().syncPending.replace("{n}", left), error:true };
+  } finally { relays.forEach(r => r.ws.close()); }
+}
+
+let syncChain = Promise.resolve(), syncQueued = 0;
+function sync(){
+  if (!state.secret) return;
+  state.notice = null; showMovies(); state.syncing = true; syncQueued++; render();
+  syncChain = syncChain.then(async () => {
+    try { if (state.secret) await syncOnce(); }
+    catch (e) { if (state.secret) state.notice = { message:e.message || t().syncOffline, error:true }; }
+    state.syncing = --syncQueued > 0;
+    if (!state.secret) return;
+    const changed = showMovies();
+    /* a full re-render would restart a playing video, so skip it when nothing changed */
+    if (changed || state.notice || !state.playerURL) render();
+    else { const el = document.getElementById("sync-state"); if (el) el.textContent = state.syncing ? t().syncing : t().armed; }
+  });
 }
 function saveSecret(secret){
   state.secret = secret; state.pubkey = pub(secret); state.catalog = readCatalog(state.pubkey);
-  state.movies = []; state.active = null; state.picked.clear(); state.keyValue = "";
+  state.movies = []; state.active = null; state.deleted = new Set(); state.picked.clear(); state.keyValue = "";
   clearPlayer();
   localStorage.setItem(KEY_STORE, encodeNsec(secret));
   sync();
